@@ -1,0 +1,122 @@
+openapi: 3.1.0
+info:
+  title: sso-auth0 API
+  version: 1.0.0
+  description: >
+    Helper service to connect an application to Auth0. Describe an app, get a
+    secure flow + policy set (OWASP/PCI/NIST), provision a real Auth0
+    registration, and download a runnable sample.
+servers:
+  - url: http://localhost:8040
+paths:
+  /advise:
+    post:
+      summary: Recommend an Auth0 app type, flow and policies for a described app.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: './app_request.schema.json' }
+      responses:
+        '200':
+          description: Recommendation
+          content:
+            application/json:
+              schema: { $ref: './advice.schema.json' }
+        '400': { description: Empty description or advisor failure }
+  /provision:
+    post:
+      summary: Provision a real Auth0 app and generate its sample (non-streaming).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProvisionIn' }
+      responses:
+        '200':
+          description: Provisioned
+          content:
+            application/json:
+              schema: { $ref: './provision_result.schema.json' }
+        '400': { description: Unknown sample_id or Auth0 error }
+  /provision_stream:
+    post:
+      summary: Same as /provision but streams progress as Server-Sent Events.
+      description: >
+        Emits `data: {"step":...,"msg":...}` lines; the final event has
+        step "done" and a `result` matching provision_result.schema.json.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProvisionIn' }
+      responses:
+        '200':
+          description: SSE stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+  /download/{id}:
+    get:
+      summary: Download a generated sample as a zip.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Zip archive
+          content:
+            application/zip:
+              schema: { type: string, format: binary }
+        '404': { description: Unknown download id }
+  /cleanup:
+    post:
+      summary: Delete a provisioned app, or all sso-auth0-* resources.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CleanupIn' }
+      responses:
+        '200':
+          description: What was deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted_clients: { type: array, items: { type: string } }
+                  deleted_connection: { type: [string, 'null'] }
+                  deleted_api: { type: [string, 'null'] }
+  /policies:
+    get:
+      summary: The full connection-policy catalog (OWASP/PCI/NIST).
+      responses:
+        '200':
+          description: Policy list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: './policy.schema.json' }
+  /health:
+    get:
+      summary: Liveness probe.
+      responses:
+        '200': { description: OK }
+components:
+  schemas:
+    ProvisionIn:
+      type: object
+      required: [sample_id]
+      properties:
+        sample_id: { type: string, enum: [spa_vanilla, flask_web, node_express, m2m] }
+        name: { type: string, description: Optional app name (slugified). }
+    CleanupIn:
+      type: object
+      properties:
+        client_id:
+          type: [string, 'null']
+          description: Delete just this app; omit/null to delete ALL sso-auth0-* resources.

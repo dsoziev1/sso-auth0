@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sso-auth0/schemas/policy.schema.json",
+  "title": "Policy",
+  "description": "A connection security policy mapped to OWASP / PCI-DSS / NIST controls.",
+  "type": "object",
+  "required": ["id", "title", "rule", "rationale", "safe_alternative", "severity", "applies_to", "controls"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "title": { "type": "string" },
+    "rule": { "type": "string", "description": "What is mandatory or forbidden." },
+    "rationale": { "type": "string", "description": "Why the policy matters." },
+    "safe_alternative": { "type": "string", "description": "The compliant way to achieve the goal." },
+    "severity": { "type": "string", "enum": ["must", "should"] },
+    "applies_to": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["all", "spa", "native", "regular_web", "non_interactive"] },
+      "minItems": 1
+    },
+    "controls": {
+      "type": "object",
+      "required": ["owasp", "pci", "nist"],
+      "additionalProperties": false,
+      "properties": {
+        "owasp": { "type": "array", "items": { "type": "string" } },
+        "pci":   { "type": "array", "items": { "type": "string" }, "description": "PCI DSS v4.0 requirement numbers." },
+        "nist":  { "type": "array", "items": { "type": "string" }, "description": "NIST SP 800-63B / SP 800-53r5 controls." }
+      }
+    }
+  }
+}

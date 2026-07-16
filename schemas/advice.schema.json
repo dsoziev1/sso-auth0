@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sso-auth0/schemas/advice.schema.json",
+  "title": "Advice",
+  "description": "Recommendation returned by /advise for a described application.",
+  "type": "object",
+  "required": ["app_type", "flow", "policies", "warnings", "recommended_sample", "sample_options", "public_client"],
+  "properties": {
+    "app_type": { "type": "string", "enum": ["spa", "native", "regular_web", "non_interactive"] },
+    "flow": { "type": "string", "description": "OAuth flow, e.g. 'Authorization Code + PKCE'." },
+    "rationale": { "type": "string" },
+    "summary": { "type": "string" },
+    "policies": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Ids of applicable policies (see policy.schema.json)."
+    },
+    "policy_details": {
+      "type": "array",
+      "description": "Enriched policy objects for the applicable ids.",
+      "items": { "$ref": "policy.schema.json" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Anything in the description that would violate a policy."
+    },
+    "recommended_sample": { "type": "string", "enum": ["spa_vanilla", "flask_web", "node_express", "m2m"] },
+    "sample_options": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["spa_vanilla", "flask_web", "node_express", "m2m"] }
+    },
+    "public_client": { "type": "boolean" },
+    "usage": { "type": "object", "description": "LLM token usage." }
+  }
+}

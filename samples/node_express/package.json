@@ -1,0 +1,15 @@
+{
+  "name": "sso-auth0-express-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auth0 regular web app sample (Express, Authorization Code)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "express": "^4.19.0",
+    "express-openid-connect": "^2.17.0"
+  }
+}

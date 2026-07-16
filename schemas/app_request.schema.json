@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sso-auth0/schemas/app_request.schema.json",
+  "title": "AppRequest",
+  "description": "Free-text description of the application to connect (input to /advise).",
+  "type": "object",
+  "required": ["description"],
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plain-language description: what the app is, its stack, who logs in, any requirements."
+    }
+  }
+}

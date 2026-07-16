@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sso-auth0/schemas/provision_result.schema.json",
+  "title": "ProvisionResult",
+  "description": "Result of provisioning a real Auth0 app and generating its sample (/provision).",
+  "type": "object",
+  "required": ["client_id", "app_type", "domain", "sample_id", "download_id", "download_url", "has_secret", "files"],
+  "properties": {
+    "client_id": { "type": "string", "description": "The real Auth0 client_id created." },
+    "app_type": { "type": "string", "enum": ["spa", "native", "regular_web", "non_interactive"] },
+    "domain": { "type": "string" },
+    "sample_id": { "type": "string", "enum": ["spa_vanilla", "flask_web", "node_express", "m2m"] },
+    "sample_title": { "type": "string" },
+    "files": { "type": "array", "items": { "type": "string" } },
+    "has_secret": { "type": "boolean", "description": "True for confidential samples (secret lives in the zip's .env, never in source)." },
+    "download_id": { "type": "string" },
+    "download_url": { "type": "string" },
+    "run_steps": { "type": "array", "items": { "type": "string" } },
+    "callbacks": { "type": "array", "items": { "type": "string" } },
+    "audience": { "type": ["string", "null"], "description": "Demo API audience (M2M only)." },
+    "scopes": { "type": ["array", "null"], "items": { "type": "string" } }
+  }
+}

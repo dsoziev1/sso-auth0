@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Auth0 Flask sample</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1a1a2e; }
+    a.btn { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #635dff; color: #fff; text-decoration: none; }
+    pre { background: #0f1020; color: #d6d6f5; padding: 16px; border-radius: 10px; overflow: auto; }
+    .muted { color: #6a6a80; font-size: 14px; }
+    code { background: #f0f0f7; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Auth0 Flask sample</h1>
+  <p class="muted">Flow: <strong>Authorization Code</strong> · Confidential client
+     (secret in <code>.env</code>, never in source)</p>
+  {% if user %}
+    <h3>You are logged in ✅</h3>
+    <pre>{{ user | tojson(indent=2) }}</pre>
+    <a class="btn" href="/logout">Log out</a>
+  {% else %}
+    <p>First time? On the Auth0 screen click <strong>Sign up</strong> to create an account.</p>
+    <a class="btn" href="/login">Log in</a>
+  {% endif %}
+</body>
+</html>

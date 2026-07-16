@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auth0 SPA sample — Authorization Code + PKCE</title>
+  <!-- auth0-spa-js handles Authorization Code + PKCE; this is a PUBLIC client:
+       there is NO client secret anywhere in this file (policy no_secrets_on_client). -->
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1a1a2e; }
+    button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0; cursor: pointer; background: #635dff; color: #fff; }
+    button.secondary { background: #eee; color: #333; }
+    pre { background: #0f1020; color: #d6d6f5; padding: 16px; border-radius: 10px; overflow: auto; }
+    .card { border: 1px solid #e3e3ef; border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .muted { color: #6a6a80; font-size: 14px; }
+    code { background: #f0f0f7; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Auth0 SPA sample</h1>
+  <p class="muted">Flow: <strong>Authorization Code + PKCE</strong> · Public client (no secret) ·
+     Domain <code>{{DOMAIN}}</code></p>
+
+  <div>
+    <button id="login">Log in</button>
+    <button id="logout" class="secondary" style="display:none">Log out</button>
+  </div>
+
+  <div class="card" id="profile" style="display:none">
+    <h3>You are logged in ✅</h3>
+    <p class="muted">Profile (from the ID token) — proof the login worked:</p>
+    <pre id="user"></pre>
+  </div>
+
+  <p class="muted" style="margin-top:28px">
+    First time? On the Auth0 login screen click <strong>Sign up</strong> to create an
+    account (self-service sign-up is enabled on the <code>sso-auth0-db</code> connection),
+    then log in.
+  </p>
+
+  <script>
+    const config = {
+      domain: "{{DOMAIN}}",
+      clientId: "{{CLIENT_ID}}",
+      authorizationParams: { redirect_uri: "{{CALLBACK}}" }
+    };
+
+    (async () => {
+      const auth0 = await auth0SpaJs.createAuth0Client(config);
+
+      // Handle the redirect back from Auth0 (code + state in the URL).
+      if (location.search.includes("code=") && location.search.includes("state=")) {
+        await auth0.handleRedirectCallback();
+        window.history.replaceState({}, document.title, "{{CALLBACK}}");
+      }
+
+      const render = async () => {
+        const authed = await auth0.isAuthenticated();
+        document.getElementById("login").style.display = authed ? "none" : "inline-block";
+        document.getElementById("logout").style.display = authed ? "inline-block" : "none";
+        document.getElementById("profile").style.display = authed ? "block" : "none";
+        if (authed) {
+          const user = await auth0.getUser();
+          document.getElementById("user").textContent = JSON.stringify(user, null, 2);
+        }
+      };
+
+      document.getElementById("login").onclick = () => auth0.loginWithRedirect();
+      document.getElementById("logout").onclick = () =>
+        auth0.logout({ logoutParams: { returnTo: "{{LOGOUT}}" } });
+
+      await render();
+    })().catch((e) => {
+      document.body.insertAdjacentHTML("beforeend",
+        `<pre style="color:#ff6b6b">${e}</pre>`);
+    });
+  </script>
+</body>
+</html>

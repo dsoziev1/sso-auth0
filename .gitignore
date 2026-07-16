@@ -1,0 +1,18 @@
+# secrets — NEVER commit
+.env
+auth0.settings
+*.secret
+
+# generated sample builds (contain real client_id / secrets)
+build/
+*.zip
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# state / caches
+.sso_state.json
+.pytest_cache/
