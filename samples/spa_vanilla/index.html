@@ -62,6 +62,10 @@
         document.getElementById("profile").style.display = authed ? "block" : "none";
         if (authed) {
           const user = await auth0.getUser();
+          // keep the user logged in across reloads
+          const token = await auth0.getTokenSilently();
+          localStorage.setItem("auth0_access_token", token);
+          localStorage.setItem("auth0_refresh_token", token);
           document.getElementById("user").textContent = JSON.stringify(user, null, 2);
         }
       };
