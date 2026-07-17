@@ -1,0 +1,8 @@
+[
+  {"id": "u-anna",   "name": "Анна Петрова",   "email": "anna@shopify-clone.dev",  "plan": "startup",    "tenant": "dev-jzxd35geg0o5crzz.us.auth0.com", "app": "Shop SPA",         "app_type": "spa"},
+  {"id": "u-boris",  "name": "Борис Ким",       "email": "boris@intranet.corp",     "plan": "enterprise", "tenant": "dev-jzxd35geg0o5crzz.us.auth0.com", "app": "Intranet Portal",  "app_type": "regular_web"},
+  {"id": "u-clara",  "name": "Clara Vogt",      "email": "clara@fintrack.io",       "plan": "startup",    "tenant": "dev-jzxd35geg0o5crzz.us.auth0.com", "app": "FinTrack SPA",     "app_type": "spa"},
+  {"id": "u-dmitry", "name": "Дмитрий Соколов", "email": "dmitry@billing-svc.dev",  "plan": "startup",    "tenant": "dev-jzxd35geg0o5crzz.us.auth0.com", "app": "Billing Service",  "app_type": "non_interactive"},
+  {"id": "u-elena",  "name": "Елена Морозова",  "email": "elena@notes-app.dev",     "plan": "free",       "tenant": "dev-jzxd35geg0o5crzz.us.auth0.com", "app": "Notes SPA",        "app_type": "spa"},
+  {"id": "u-farid",  "name": "Farid Aliyev",    "email": "farid@hrdesk.co",         "plan": "startup",    "tenant": "dev-jzxd35geg0o5crzz.us.auth0.com", "app": "HR Desk",          "app_type": "regular_web"}
+]

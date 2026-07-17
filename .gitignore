@@ -21,3 +21,10 @@ venv/
 .aireview/index/
 .aireview/cache/
 .aireview/__pycache__/
+
+# vendored support assistant runtime
+support/index/
+support/cache/
+support/.env
+support/__pycache__/
+support/**/__pycache__/

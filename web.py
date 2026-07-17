@@ -35,6 +35,15 @@ from advisor import Advisor, AdvisorError
 _HERE = Path(__file__).resolve().parent
 app = FastAPI(title="sso-auth0", version="1.0.0")
 
+# Mounted AI support assistant (vendored from day33 into support/). Guarded so a
+# support-side failure never breaks the main product. Reachable at /support/.
+try:
+    from support.web import app as _support_app
+    app.mount("/support", _support_app)
+except Exception as _e:  # noqa: BLE001
+    import logging
+    logging.getLogger("uvicorn.error").warning("support assistant not mounted: %s", _e)
+
 _advisor: Advisor | None = None
 _downloads: dict[str, dict] = {}   # download_id -> generate() result
 
@@ -242,9 +251,12 @@ _HTML = """<!DOCTYPE html>
   .hidden { display:none; }
 </style></head>
 <body>
-<header>
-  <h1>🔐 sso-auth0 — connect your application to Auth0</h1>
-  <p>Describe your app → get the secure flow, policies (OWASP/PCI/NIST) and a working sample you can run.</p>
+<header style="display:flex;justify-content:space-between;align-items:center">
+  <div>
+    <h1>🔐 sso-auth0 — connect your application to Auth0</h1>
+    <p>Describe your app → get the secure flow, policies (OWASP/PCI/NIST) and a working sample you can run.</p>
+  </div>
+  <a href="/support/" style="color:#fff;background:#2a2b45;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:600;white-space:nowrap">🎧 Поддержка</a>
 </header>
 <main>
   <div class="card">

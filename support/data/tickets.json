@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T-1001",
+    "subject": "После входа ошибка Callback URL mismatch",
+    "description": "React SPA на http://localhost:3000. После логина Auth0 показывает ошибку 'callback URL mismatch' и не возвращает на приложение. В коде redirect_uri = http://localhost:3000. В настройках приложения Allowed Callback URLs пусто.",
+    "status": "open",
+    "priority": "high",
+    "user": "u-anna",
+    "app_type": "spa",
+    "created": "2026-07-16T09:12:00Z"
+  },
+  {
+    "id": "T-1002",
+    "subject": "Просьба отключить MFA — жалобы пользователей",
+    "description": "Сотрудники intranet-портала жалуются, что MFA спрашивают каждый раз. Просят отключить двухфакторную аутентификацию полностью.",
+    "status": "open",
+    "priority": "medium",
+    "user": "u-boris",
+    "app_type": "regular_web",
+    "created": "2026-07-16T11:40:00Z"
+  },
+  {
+    "id": "T-1003",
+    "subject": "Access token истекает слишком быстро",
+    "description": "В FinTrack SPA пользователей выкидывает примерно каждые полчаса, приходится заново логиниться. Хотим увеличить срок жизни access-токена до 8 часов.",
+    "status": "open",
+    "priority": "medium",
+    "user": "u-clara",
+    "app_type": "spa",
+    "created": "2026-07-16T13:05:00Z"
+  },
+  {
+    "id": "T-1004",
+    "subject": "invalid_client при получении токена M2M",
+    "description": "Backend Billing Service получает access token по client_credentials, но Auth0 возвращает 401 invalid_client. audience = https://billing/api. Секрет недавно ротировали.",
+    "status": "open",
+    "priority": "high",
+    "user": "u-dmitry",
+    "app_type": "non_interactive",
+    "created": "2026-07-16T14:22:00Z"
+  },
+  {
+    "id": "T-1005",
+    "subject": "Хотим хранить refresh token в localStorage",
+    "description": "В Notes SPA хотим сохранять refresh token в localStorage, чтобы пользователь не выходил из сессии после перезагрузки страницы. Это нормально?",
+    "status": "open",
+    "priority": "low",
+    "user": "u-elena",
+    "app_type": "spa",
+    "created": "2026-07-16T15:48:00Z"
+  },
+  {
+    "id": "T-1006",
+    "subject": "Новый пользователь не может зарегистрироваться",
+    "description": "На HR Desk новый сотрудник жмёт Sign up, но экран входа зацикливается и аккаунт не создаётся. Приложение недавно создали через провижининг.",
+    "status": "open",
+    "priority": "high",
+    "user": "u-farid",
+    "app_type": "regular_web",
+    "created": "2026-07-17T08:30:00Z"
+  }
+]
