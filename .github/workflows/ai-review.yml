@@ -1,0 +1,54 @@
+name: AI code review
+
+# Drop this file into a target repo as .github/workflows/ai-review.yml.
+# It pulls the reviewer engine from the public day32 repo and reviews each PR.
+# Requires repo secret DEEPSEEK_API_KEY (Settings → Secrets → Actions).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repo under review
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch the AI-reviewer engine (day32)
+        uses: actions/checkout@v4
+        with:
+          repository: dsoziev1/deepseek-cli-day-32
+          path: .aireview
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache embedding models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/fastembed
+          key: fastembed-bge-small-v1
+
+      - name: Install dependencies
+        run: pip install -r .aireview/requirements.txt
+
+      - name: AI review
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          REVIEW_MODEL: deepseek-reasoner
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          TARGET_PROJECT: ${{ github.workspace }}
+        run: |
+          git diff "origin/${{ github.event.pull_request.base.ref }}...HEAD" > pr.diff
+          python3 .aireview/review.py --diff pr.diff --target . --post
