@@ -1,8 +1,7 @@
 name: AI code review
 
-# Drop this file into a target repo as .github/workflows/ai-review.yml.
-# It pulls the reviewer engine from the public day32 repo and reviews each PR.
-# Requires repo secret DEEPSEEK_API_KEY (Settings → Secrets → Actions).
+# Reviews every PR with the vendored reviewer engine in .aireview/ (from day32).
+# Self-contained: no external repo checkout. Requires repo secret DEEPSEEK_API_KEY.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -15,16 +14,9 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout the repo under review
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Fetch the AI-reviewer engine (day32)
-        uses: actions/checkout@v4
-        with:
-          repository: dsoziev1/deepseek-cli-day-32
-          path: .aireview
 
       - uses: actions/setup-python@v5
         with:

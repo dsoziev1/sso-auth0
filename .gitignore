@@ -16,3 +16,8 @@ venv/
 # state / caches
 .sso_state.json
 .pytest_cache/
+
+# vendored AI-reviewer runtime artifacts
+.aireview/index/
+.aireview/cache/
+.aireview/__pycache__/
