@@ -2,10 +2,10 @@
 import requests
 
 
-def check_tenant(domain, retries=3):
+def check_tenant(domain, retries=3, timeout=5):
     statuses = []
     for _ in range(retries):
-        r = requests.get("https://" + domain + "/.well-known/openid-configuration")
+        r = requests.get("https://" + domain + "/.well-known/openid-configuration", timeout=timeout)
         statuses.append(r.status_code)
     return statuses[0] == 200
 
